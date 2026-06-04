@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Yobyy 💛</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Caveat:wght@500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(180deg,#FFFDF0 0%,#FFF7CC 25%,#FFE680 50%,#FFD54F 75%,#FFC107 100%);
+overflow:hidden;
+}
+.page{display:none;width:100vw;height:100vh;justify-content:center;align-items:center;flex-direction:column;text-align:center;padding:20px;position:absolute;top:0;left:0;}
+.active{display:flex;}
+h1{font-family:'Great Vibes',cursive;font-size:5rem;color:#B8860B;text-shadow:2px 2px 10px rgba(255,255,255,.8);}
+.subtitle{font-size:1.2rem;color:#6d5c00;margin-bottom:15px;}
+.btn{background:#FFD54F;border:none;padding:12px 25px;border-radius:50px;cursor:pointer;font-weight:bold;transition:.3s;}
+.btn:hover{transform:translateY(-3px);}
+.menu{display:flex;gap:30px;flex-wrap:wrap;justify-content:center;}
+.card{background:rgba(255,255,255,.85);padding:25px;border-radius:25px;width:180px;cursor:pointer;}
+.icon{font-size:70px;}
+.message{
+max-width:750px;background:linear-gradient(to bottom,#FFFDE7,#FFF8DC);
+padding:30px;border-radius:20px;border:3px solid #FFD54F;
+line-height:2;font-family:'Caveat',cursive;font-size:1.8rem;color:#5a4a00;
+}
+.flower-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;}
+.bouquet-img{width:220px;height:220px;object-fit:cover;border-radius:25px;border:4px solid #FFD54F;}
+.flower{position:absolute;pointer-events:none;animation:float 15s linear infinite;}
+@keyframes float{from{transform:translateY(110vh)}to{transform:translateY(-120px) rotate(360deg)}}
+@media(max-width:768px){
+h1{font-size:3rem;}
+.flower-gallery{grid-template-columns:repeat(2,1fr);}
+.bouquet-img{width:150px;height:150px;}
+}
+</style>
+</head>
+<body>
+
+<audio id="bgmusic" loop>
+<source src="libu-libong-buwan.mp3" type="audio/mpeg">
+</audio>
+
+<div class="page active" id="home">
+<h1>🌻 Hi, Yobyy 🌻</h1>
+<p class="subtitle">I made this little surprise just for you 💛</p>
+<br>
+<button class="btn" onclick="startMusic();showPage('menu');">Open My Surprise ✨</button>
+</div>
+
+<div class="page" id="menu">
+<h1>For My Yobyy 🌻💛</h1>
+<div class="menu">
+<div class="card" onclick="showPage('letter')"><div class="icon">💌</div><p>Letter</p></div>
+
+</div><br>
+<button class="btn" onclick="showPage('home')">Back</button>
+</div>
+
+<div class="page" id="letter">
+<div class="message">
+<h2 style="font-family:'Great Vibes',cursive;font-size:4rem;color:#B8860B;">To My Yobyy ❤️</h2>
+<p>
+I may not be present in your game you play po but you should know that I'm always proud of you silently po okii?<br><br>
+Even though you lose or win, I'll always be.<br><br>
+Don't be disappointed of yourself when you lose. Always remember that you did your best and I'll always pray for your success no matter what life goes.<br><br>
+💛🌻❤️
+</p>
+</div><br>
+<button class="btn" onclick="showPage('menu')">Back</button>
+</div>
+
+
+
+<script>
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function startMusic(){
+document.getElementById('bgmusic').play();
+}
+const flowers=['🌻','🌼','💛','✨'];
+for(let i=0;i<50;i++){
+const f=document.createElement('div');
+f.className='flower';
+f.innerHTML=flowers[Math.floor(Math.random()*flowers.length)];
+f.style.left=Math.random()*100+'vw';
+f.style.fontSize=(20+Math.random()*25)+'px';
+f.style.animationDuration=(10+Math.random()*15)+'s';
+document.body.appendChild(f);
+}
+</script>
+
+</body>
+</html>
